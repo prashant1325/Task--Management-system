@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<style>
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: #333;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #3b82f6;
+    padding: 0.75rem 1.5rem;
+    color: black;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+  }
+
+  nav h1 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  nav .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  nav .nav-right span {
+    font-weight: 500;
+  }
+
+  nav .nav-right button {
+    background: black;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid white;
+  }
+
+  nav .nav-right button:hover {
+    background: red;
+    border: 2px solid black;
+    color: black;
+
+  }
+
+  main {
+    padding: 1rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  form, .filters, .analytics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+  }
+
+  input, select, button {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: 3px solid ;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  input:focus, select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  }
+
+  button {
+    cursor: pointer;
+    background: #3b82f6;
+    color: black;
+    border: none;
+    transition: background 0.2s ease;
+  }
+
+  button:hover {
+    background: #2563eb;
+    border: 2px solid white;
+  }
+
+  #clearFilters {
+    background: #ef4444;
+  }
+
+  #clearFilters:hover {
+    background: #b91c1c;
+  }
+
+  #tasks {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+  }
+
+  #tasks li {
+    background: #fff;
+    margin: 0.5rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+   box-shadow: 0 4px 12px rgba(158, 32, 32, 0.05), 0 0 10px rgba(59, 130, 246, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    
+  }
+
+  #tasks li:hover {
+    transform: translateY(-2px);
+   box-shadow: 0 6px 18px rgba(0,0,0,0.1), 0 0 20px rgba(59, 130, 246, 0.8); 
+  }
+
+  #tasks li img.task-icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 1rem;
+    border-radius: 50%;
+    background: #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+  }
+
+  #tasks li span {
+    font-size: 1rem;
+    flex-grow: 1;
+    word-wrap: break-word;
+  }
+
+  #tasks li span.completed {
+    text-decoration: line-through;
+    color: #9ca3af;
+  }
+
+  #tasks li div button {
+    margin-left: 0.5rem;
+    font-size: 0.9rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.5rem;
+    border: none;
+  }
+
+  #tasks li div button:hover {
+    opacity: 0.85;
+  }
+
+  #tasks li div button:first-child {
+    background: #10b981;
+    color: #fff;
+  }
+
+  #tasks li div button:first-child:hover {
+    background: #059669;
+  }
+
+  #tasks li div button:last-child {
+    background: #ef4444;
+    color: #fff;
+  }
+
+  #tasks li div button:last-child:hover {
+    background: #b91c1c;
+  }
+
+  .analytics span {
+    font-weight: 500;
+    color: white;
+  }
+
+
+  @media (max-width: 600px) {
+    nav {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    form, .filters, .analytics {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    #tasks li {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    #tasks li div {
+      display: flex;
+      gap: 0.25rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    #tasks li div button {
+      width: 100%;
+      margin: 0;
+    }
+
+    .analytics span {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <h1>Task Management</h1>
+  <div class="nav-right">
+    <span id="welcome"></span>
+    <button id="logout">Logout</button>
+  </div>
+</nav>
+
+
+<main>
+ 
+  <form id="taskForm">
+    <input name="title" placeholder="Task Title" required />
+    <input name="dueDate" type="date" id="dateInput" required />
+    <button type="submit">Add Task</button>
+  </form>
+
+  <div class="filters">
+    <select id="statusFilter">
+      <option value="all">All Tasks</option>
+      <option value="pending">Pending</option>
+      <option value="completed">Completed</option>
+    </select>
+    <button id="clearFilters">Clear Filters</button>
+  </div>
+
+ 
+  <div class="analytics">
+    <span id="todayCount">Completed Today: 0</span>
+    <span id="weekCount" style="margin-left:1rem;">Completed This Week: 0</span>
+  </div>
+
+
+  <ul id="tasks"></ul>
+</main>
+
+<script>
+const user = JSON.parse(localStorage.getItem('user'));
+if (!user) window.location.href = 'index.html';
+document.getElementById('welcome').innerText = 'Hello, ' + user.name;
+
+const dateInput = document.getElementById('dateInput');
+const todayStr = new Date().toISOString().slice(0,10);
+dateInput.value = todayStr;
+dateInput.min = todayStr;
+dateInput.max = todayStr;
+
+const API_URL = 'http://localhost:5000/api/tasks';
+const tasksUl = document.getElementById('tasks');
+const taskForm = document.getElementById('taskForm');
+const statusFilter = document.getElementById('statusFilter');
+const clearFilters = document.getElementById('clearFilters');
+const todayCountSpan = document.getElementById('todayCount');
+const weekCountSpan = document.getElementById('weekCount');
+
+let tasks = [];
+
+async function loadTasks() {
+  try {
+    const res = await fetch(`${API_URL}/${user._id}`);
+    tasks = await res.json();
+    renderTasks();
+    renderAnalytics();
+  } catch(err) { console.error(err); }
+}
+
+function renderTasks() {
+  tasksUl.innerHTML = '';
+  const status = statusFilter.value;
+  const todayStr = new Date().toISOString().slice(0,10);
+
+  let filtered = tasks.filter(t => !t.dueDate || t.dueDate === todayStr);
+
+  if(status !== 'all') {
+    filtered = filtered.filter(t => t.completed === (status === 'completed'));
+  }
+
+  filtered.forEach(task => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <img class="task-icon" src="https://img.icons8.com/ios-filled/50/ffffff/task.png" alt="Task Icon">
+      <span class="${task.completed ? 'completed' : ''}">
+        ${task.title} ${task.dueDate ? ' (Due: ' + task.dueDate + ')' : ''}
+      </span>
+      <div>
+        <button onclick="toggleTask('${task._id}', ${task.completed})">
+          ${task.completed ? 'Undo' : 'Done'}
+        </button>
+        <button onclick="deleteTask('${task._id}')">Delete</button>
+      </div>
+    `;
+    tasksUl.appendChild(li);
+  });
+}
+
+function renderAnalytics() {
+  const today = new Date().toISOString().slice(0,10);
+  const startOfWeek = new Date();
+  startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+  const startWeekStr = startOfWeek.toISOString().slice(0,10);
+
+  const completedToday = tasks.filter(t => t.completed && t.updatedAt && t.updatedAt.startsWith(today)).length;
+  const completedWeek = tasks.filter(t => t.completed && t.updatedAt && t.updatedAt >= startWeekStr).length;
+
+  todayCountSpan.innerText = `Completed Today: ${completedToday}`;
+  weekCountSpan.innerText = `Completed This Week: ${completedWeek}`;
+}
+
+taskForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const formData = new FormData(taskForm);
+  const title = formData.get('title').trim();
+  const dueDate = dateInput.value;
+
+  if(!title) return;
+
+  try {
+    await fetch(API_URL, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ user: user._id, title, dueDate })
+    });
+    taskForm.reset();
+    dateInput.value = todayStr;
+    await loadTasks();
+  } catch(err){ console.error(err); }
+});
+
+async function toggleTask(id, completed) {
+  try {
+    await fetch(`${API_URL}/${id}`, {
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ completed: !completed })
+    });
+    await loadTasks();
+  } catch(err){ console.error(err); }
+}
+
+async function deleteTask(id) {
+  try {
+    await fetch(`${API_URL}/${id}`, { method:'DELETE' });
+    await loadTasks();
+  } catch(err){ console.error(err); }
+}
+
+statusFilter.addEventListener('change', renderTasks);
+clearFilters.addEventListener('click', () => { statusFilter.value='all'; renderTasks(); });
+
+document.getElementById('logout').addEventListener('click', () => {
+  localStorage.removeItem('user');
+  localStorage.removeItem('token');
+  window.location.href = 'index.html';
+});
+
+loadTasks();
+</script>
+</body>
+</html>
